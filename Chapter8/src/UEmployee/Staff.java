@@ -4,9 +4,9 @@ public class Staff extends UEmployee
 {
 	private String jobTitle;
 	
-	public Staff(String fName, String lName, String job)
+	public Staff(String fName, String lName, double pay, String job)
 	{
-		super(fName, lName );
+		super(fName, lName, pay);
 		jobTitle = job;
 	}
 	

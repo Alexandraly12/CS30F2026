@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class University 
 {
-	public static void payEmployee(UEmployee emp, double payArg)
+	public static void payEmployee(UEmployee emp, double payArg, String type)
 	{
 		NumberFormat money = NumberFormat.getCurrencyInstance();
 		
@@ -13,7 +13,7 @@ public class University
 		
 		System.out.println(emp); //Printing an Employee Object
 		
-		pay = emp.Pay(payArg, null);
+		pay = emp.Pay(payArg, type);
 		
 		System.out.println(money.format(pay));
 	}
@@ -22,11 +22,11 @@ public class University
 	{
 		Scanner input = new Scanner(System.in);
 		
-		Faculty emp1 = new Faculty("Alexandra", "Ly", "Math");
+		Faculty emp1 = new Faculty("Alexandra", "Ly", 100000, "Math");
 		
-		Staff emp2 = new Staff("Sahej", "Parhar", "Teacher");
+		Staff emp2 = new Staff("Sahej", "Parhar", 90000, "Teacher");
 		
-		String action;
+		String action, type;
 		double payArg;
 		int empNum;
 		UEmployee emp = emp1;
@@ -54,16 +54,17 @@ public class University
 				}
 				else if(action.equalsIgnoreCase("P"))
 				{	
-					System.out.println("Enter hours OR pay period: ");
+					System.out.println("(H)ourly or (S)alary: ");
+					type = input.next();
 					
+					System.out.println("Enter hours OR pay period: ");
 					payArg = input.nextDouble();
 					
-					payEmployee(emp, payArg);
+					payEmployee(emp, payArg, type);
 				}
 			}
 			
 		}while(!action.equalsIgnoreCase("Q"));
-		//System.out.println(employee.getDepartment(dep) + employee.getTitle(job) + emp);
 
 	}
 

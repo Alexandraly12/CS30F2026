@@ -3,11 +3,11 @@ package UEmployee;
 public class Faculty extends UEmployee
 {
 
-	private static String department;
+	private String department;
 	
-	public Faculty(String fName, String lName, String dpt)
+	public Faculty(String fName, String lName, double pay, String dpt)
 	{
-		super(fName,lName);
+		super(fName,lName, pay);
 		department = dpt;
 	}
 	
