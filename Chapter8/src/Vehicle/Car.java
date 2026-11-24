@@ -2,24 +2,21 @@ package Vehicle;
 
 public class Car extends Vehicle
 {
-	private String groundClearance;
+	private double groundClearance;
 	
-	public Car(double fCity, double fHwy, int cap, double vol, String clearance)
+	public Car(double fCity, double fHwy, int cap, double vol, double clearance)
 	{
 		super(fCity, fHwy, cap, vol);
 		groundClearance = clearance;
 	}
 	
-	public String getClearance()
+	public double getClearance()
 	{
 		return groundClearance;
 	}
 	
-	String getColour(String col)
+	public String toString()
 	{
-		String colour;
-		colour = col;
-		
-		return colour;
+		return("Car: " + super.toString() + "\nGround Clearance: " + groundClearance + " cm." );
 	}
 }

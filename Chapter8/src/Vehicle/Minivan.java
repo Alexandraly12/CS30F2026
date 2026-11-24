@@ -2,12 +2,21 @@ package Vehicle;
 
 public class Minivan extends Vehicle
 {
-	private String doorType;
+	private double height; 
 	
-	public Minivan(double fCity, double fHwy, int cap, double vol, String door)
+	public Minivan(double fCity, double fHwy, int cap, double vol, double hgt)
 	{
 		super(fCity, fHwy, cap, vol);
-		doorType = door;
+		height = hgt;
+	}
+	
+	public double getDoor()
+	{
+		return height;
 	}
 
+	public String toString()
+	{
+		return("Minivan: " + super.toString() + "\nVehicle Height: " + height + " ft.\n");
+	}
 }

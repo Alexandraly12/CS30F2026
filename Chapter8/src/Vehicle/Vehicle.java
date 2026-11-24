@@ -17,12 +17,10 @@ public abstract class Vehicle
     
     public String toString()
     {
-    	return("Vehicle: \nFuel Economy City - " + fuelEconomyCity + " L/100 km"
+    	return("\nFuel Economy City - " + fuelEconomyCity + " L/100 km"
     			+ "\nFuel Economy Highway - " + fuelEconomyHwy + " L/100 km"
-    			+ "Seating Capacity - " + seatingCapacity + "people"
-    			+ "Cargo Volume - " + cargoVolume + "cubic feet.");
+    			+ "\nSeating Capacity - " + seatingCapacity + " people"
+    			+ "\nCargo Volume - " + cargoVolume + " cubic feet.");
     }
-    
-    abstract String getColour(String col);
     
 }

@@ -9,5 +9,15 @@ public class Truck extends Vehicle
 		super(fCity, fHwy, cap, vol);
 		towingCapacity = tow;
 	}
+	
+	public double getTowingCap()
+	{
+		return towingCapacity;
+	}
+	
+	public String toString()
+	{
+		return("Truck: " + super.toString() + "\nTowing Capacity: " + towingCapacity + " kg." );
+	}
 
 }
