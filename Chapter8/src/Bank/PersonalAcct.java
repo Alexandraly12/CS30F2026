@@ -7,9 +7,9 @@ public class PersonalAcct extends Account
 	
 	private double balance;
 	
-	public PersonalAcct(double bal, String fName, String lName)
+	public PersonalAcct(double bal, String fName, String lName, String st, String City, String prov, String post)
 	{
-		super(bal, fName, lName);
+		super(bal, fName, lName, st, City, prov, post);
 		balance = bal;
 	}
 	

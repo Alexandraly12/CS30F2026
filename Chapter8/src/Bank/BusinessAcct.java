@@ -7,15 +7,14 @@ public class BusinessAcct extends Account
 	
 private double balance;
 	
-	public BusinessAcct(double bal, String fName, String lName)
+	public BusinessAcct(double bal, String fName, String lName, String st, String City, String prov, String post)
 	{
-		super(bal, fName, lName);
+		super(bal, fName, lName, st, City, prov, post);
 		balance = bal;
 	}
 		
 	public int Compare(Object b)
 	{
-		Account obj = (Account)b;
 		
 		if(balance < minBalance)
 		{
