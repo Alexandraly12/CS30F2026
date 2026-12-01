@@ -17,8 +17,8 @@ public class PersonalAcct extends Account
 	{
 		if(super.getBalance() < minBalance)
 		{
-			balance -= charge;
-			System.out.println("Acc balance under $100. A Charge of $2 has been added.");
+			super.withdrawal(charge);
+			System.out.println("**Acc balance under $100. A Charge of $2 has been added.");
 		}
 		return balance;
 	}

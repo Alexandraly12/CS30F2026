@@ -24,7 +24,7 @@ public class University
 		
 		Faculty emp1 = new Faculty("Alexandra", "Ly", 100000, "Math");
 		
-		Staff emp2 = new Staff("Sahej", "Parhar", 90000, "Teacher");
+		Staff emp2 = new Staff("Sarah", "Pine", 20, "Custodian");
 		
 		String action, type;
 		double payArg;

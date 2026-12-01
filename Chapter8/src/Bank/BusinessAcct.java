@@ -5,7 +5,7 @@ public class BusinessAcct extends Account
 	double minBalance = 500;
 	double charge = 10;
 	
-private double balance;
+	private double balance;
 	
 	public BusinessAcct(double bal, String fName, String lName, String st, String City, String prov, String post)
 	{
@@ -13,17 +13,14 @@ private double balance;
 		balance = bal;
 	}
 		
-	public int Compare(Object b)
+	public double Charge()
 	{
-		
-		if(balance < minBalance)
+		if(super.getBalance() < minBalance)
 		{
-			return -1;
+			super.withdrawal(charge);
+			System.out.println("**Acc balance under $500. A Charge of $10 has been added.");
 		}
-		else
-		{
-			return 0;
-		}
+		return balance;
 	}
 	
 	public String toString()

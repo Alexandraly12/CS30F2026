@@ -1,6 +1,5 @@
 package Bank;
 
-import java.awt.Desktop.Action;
 import java.util.Scanner;
 
 public class Bank 
@@ -9,15 +8,15 @@ public class Bank
 	public static void main(String[] args) 
 	{
 		String action;
-		BusinessAcct bAcc = null;
-		PersonalAcct pAcc = null;
+		BusinessAcct bAcc = (null);
+		PersonalAcct pAcc = (null);
 		do
 		{
 			Scanner input = new Scanner(System.in);
 			System.out.println("Create an (A)ccount // (V)iew Account Info // (C)hange Address // (D)eposit // (W)ithdraw // (Q)uit");
 			action = input.next();
 			
-			if(action.equals("A"))
+			if(action.equalsIgnoreCase("A"))
 			{
 				System.out.println("Create a (B)usiness Account // Create a (P)ersonal Account");
 				String type = input.next();
@@ -61,7 +60,7 @@ public class Bank
 				}
 				else if(type.equalsIgnoreCase("P"))
 				{
-					System.out.println("**Personal Acc Notice: You must have a min. balance of $100 in your account or a charge of $2 will be added. Do you want to continue? (Y or N): ");
+					System.out.println("**Personal Acc Notice: You must have a min. balance of $100 in your account or a charge of $2 will be added. \nDo you want to continue? (Y or N): ");
 					String cont = input.next();
 					
 					if(cont.equalsIgnoreCase("Y"))
@@ -88,7 +87,11 @@ public class Bank
 				else if(acc.equalsIgnoreCase("P")) 
 				{ 
 					System.out.println(pAcc); 
-				} 
+				}
+				else
+				{
+					System.out.println("Invalid Selection.");
+				}
 			}	
 			else if(action.equalsIgnoreCase("C")) 
 			{ 
@@ -120,7 +123,11 @@ public class Bank
 				else if (acc.equalsIgnoreCase("P")) 
 				{ 
 					pAcc.deposit(dep); 
-				} 
+				}
+				else
+				{
+					System.out.println("Invalid Selection.");
+				}
 			}
 			else if(action.equalsIgnoreCase("W"))
 			{
@@ -134,19 +141,21 @@ public class Bank
 				{ 
 					bAcc.withdrawal(with);
 					System.out.println("Money Successfully Withdrew.");
-					if()
 					
 				} 
 				else if (acc.equalsIgnoreCase("P")) 
 				{ 
 					pAcc.withdrawal(with); 
 					System.out.println("Money Successfully Withdrew.");
-					if(pAcc.Charge())
-				} 
+					pAcc.Charge();
+				}
+				else
+				{
+					System.out.println("Invalid Selection.");
+				}
 			}
 			
 		}while(!action.equalsIgnoreCase("Q"));
-
 	}
 
 }
