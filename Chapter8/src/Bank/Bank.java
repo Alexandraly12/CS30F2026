@@ -51,6 +51,7 @@ public class Bank
 					{
 						bAcc = new BusinessAcct(bal, fn, ln, st, city, prov, post);
 						System.out.println("Business Account Created.");
+						bAcc.Charge();
 					}
 					else
 					{
@@ -67,6 +68,7 @@ public class Bank
 					{
 						pAcc = new PersonalAcct(bal, fn, ln, st, city, prov, post);
 						System.out.println("Personal Account Created.");
+						pAcc.Charge();
 					}
 					else
 					{
@@ -141,6 +143,7 @@ public class Bank
 				{ 
 					bAcc.withdrawal(with);
 					System.out.println("Money Successfully Withdrew.");
+					bAcc.Charge();
 					
 				} 
 				else if (acc.equalsIgnoreCase("P")) 
