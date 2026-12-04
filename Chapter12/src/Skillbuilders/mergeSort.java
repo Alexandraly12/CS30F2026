@@ -32,14 +32,14 @@ public class mergeSort
 		}
 	}
 	
-	public static void sort(Comparable[] items, int start, int end)
+	public static void sort(Comparable[] test, int start, int end)
 	{
 		if(start < end)
 		{
 			int mid = (start + end) /2;
-			sort(items, start, mid);
-			sort(items, mid + 1, end);
-			merge(items, start, mid, end);
+			sort(test, start, mid);
+			sort(test, mid + 1, end);
+			merge(test, start, mid, end);
 		}
 	}
 
