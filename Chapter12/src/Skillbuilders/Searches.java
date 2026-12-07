@@ -14,14 +14,17 @@ public class Searches
 			int mid = (start + end) / 2;
 			if(goal == items[mid])
 			{
+				System.out.println("Examining " + mid);
 				return(mid);
 			}
-			else if(goal < items[mid]);
+			else if(goal < items[mid])
 			{
+				System.out.println("Examining " + mid); 
 				return(binarySearch(items, start, mid-1, goal));
 			}
 			else
 			{
+				System.out.println("Examining " + mid); 
 				return(binarySearch(items, mid+1, end, goal));
 			}
 		}

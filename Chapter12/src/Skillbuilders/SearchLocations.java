@@ -13,7 +13,7 @@ public class SearchLocations
 		System.out.println("\n");
 	}
 	
-	public static void sortIntArray()
+	public static void searchIntArray()
 	{
 		Scanner input = new Scanner(System.in);
 		int numItems, searchNum, location;
@@ -39,13 +39,19 @@ public class SearchLocations
 		System.out.println("Enter a number to search for: ");
 		searchNum = input.nextInt();
 		
-		while(Searches.binarySearch(test, 0, test.length - 1, searchNum));
+		while(searchNum != -1)
+		{
+			location = Searches.binarySearch(test, 0, test.length-1, searchNum);
+			System.out.print("Number at position: " + location);
+			
+			System.out.print("\nEnter a number to search for: ");
+			searchNum = input.nextInt();
+		}
 	}
-	
 	
 	public static void main(String[] args) 
 	{
-		
+		searchIntArray();
 
 	}
 

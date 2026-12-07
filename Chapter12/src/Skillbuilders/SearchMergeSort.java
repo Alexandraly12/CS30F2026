@@ -11,7 +11,7 @@ public class SearchMergeSort
 		
 		while(!(pos1 > mid && pos2 > end))
 		{
-			if((pos2 <=end) && (items[pos2] < items[pos1]))
+			if((pos1 > mid) || ((pos2 <= end) && (items[pos2] < items[pos1])))
 			{
 				temp[spot] = items[pos2];
 				pos2 +=1;
