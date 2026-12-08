@@ -1,6 +1,6 @@
 package SkillBuilders;
 
-public class Stack2 
+public class Stack2 // LIFO = Last in, FIrst out
 {
 	private Object[] data;
 	private int top;

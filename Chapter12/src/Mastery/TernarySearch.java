@@ -1,9 +1,6 @@
 package Mastery;
 
 import java.util.Scanner;
-
-import Skillbuilders.SearchMergeSort;
-
 public class TernarySearch 
 {
 	public static void displayArray(int[] array)
@@ -21,7 +18,7 @@ public class TernarySearch
 		int numItems, searchNum, location;
 		int[] test;
 		
-		System.out.println("Enter number of elements");
+		System.out.println("Enter number of elements: ");
 		numItems = input.nextInt();
 		
 		test = new int[numItems];
@@ -33,18 +30,27 @@ public class TernarySearch
 		System.out.println("Unsorted:");
 		displayArray(test);
 		
-		SearchMergeSort.mergesort(test, 0, test.length - 1);
+		Sorts.mergesort(test, 0, test.length - 1);
 		
 		System.out.println("Sorted: ");
 		displayArray(test);
 		
 		System.out.println("Enter a number to search for: ");
 		searchNum = input.nextInt();
+		
+		while(searchNum != -1)
+		{
+			location = Searches.ternarySearch(test, 0, test.length-1, searchNum);
+			System.out.print("Number at position: " + location);
+			
+			System.out.print("\nEnter a number to search for: ");
+			searchNum = input.nextInt();
+		}
 	}
 
 	public static void main(String[] args) 
 	{
-		// TODO Auto-generated method stub
+		TernarySearchArray();
 
 	}
 
