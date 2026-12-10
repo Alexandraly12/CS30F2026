@@ -29,15 +29,22 @@ public class FriendsDB {
     			System.err.println("IOException: " + e.getMessage());
     		}
     		numFriends = 0;
-    	} else {	/* load existing friends into array */
-			try {
+    	} 
+		else 
+		{	/* load existing friends into array */
+			try 
+			{
 				FileInputStream in = new FileInputStream(friendsFile);
 				ObjectInputStream readFriends = new ObjectInputStream(in);
 				numFriends = (int)readFriends.readInt();
-				if (numFriends == 0) {
+				if (numFriends == 0) 
+				{
 					System.out.println("There are no existing friend records in your database.");
-				} else {
-					for (int i = 0; i < numFriends; i++) {
+				} 
+				else 
+				{
+					for (int i = 0; i < numFriends; i++) 
+					{
 						aFriend = (Friend)readFriends.readObject();
 						friends.add(aFriend);
 					}
@@ -73,7 +80,7 @@ public class FriendsDB {
 		lName = input.nextLine();
 		System.out.print("Telephone number: ");
 		tele = input.nextLine();
-		System.out.print("EMail address: ");
+		System.out.print("Email address: ");
 		eAddress = input.nextLine();
 		
 		newFriend = new Friend(fName, lName, tele, eAddress);	//create friend object
@@ -99,7 +106,9 @@ public class FriendsDB {
 	 		friends.remove(friendIndex);				//remove account
 	 		System.out.println("Friend record removed.");
 	 		numFriends -= 1;							//decrease number of friends
-	 	} else {
+	 	} 
+	 	else 
+	 	{
 	 		System.out.println("Friend record does not exist.");
 	 	}
 	}
@@ -115,15 +124,20 @@ public class FriendsDB {
 		Friend retrievedFriend;
 		
 		/* sort list of friends and then display */
-		if (order == 0) {
-			SelectionSorts.sortLast(friends);
-			for (int friendData = 0; friendData < friends.size(); friendData++) {
+		if (order == 0) 
+		{
+			Sorts.selectionSort(friends);
+			for (int friendData = 0; friendData < friends.size(); friendData++) 
+			{
 				retrievedFriend = (Friend)friends.get(friendData);
 				System.out.println(retrievedFriend.displayByLast());
 			}
-		} else {
+		} 
+		else 
+		{
 			SelectionSorts.sortFirst(friends);
-			for (int friendData = 0; friendData < friends.size(); friendData++) {
+			for (int friendData = 0; friendData < friends.size(); friendData++) 
+			{
 				retrievedFriend = (Friend)friends.get(friendData);
 				System.out.println(retrievedFriend.displayByFirst());
 			}
@@ -136,16 +150,20 @@ public class FriendsDB {
 	 * pre: none
 	 * post: An information for an existing friend has been displayed.
 	 */
-	public void findFriend(String fName, String lName) {
+	public void findFriend(String fName, String lName) 
+	{
 		int friendIndex;
 		Friend friendToMatch, foundFriend;
 		
 	 	friendToMatch = new Friend(fName, lName);
 	 	friendIndex = friends.indexOf(friendToMatch);			//retrieve location of account
-	 	if (friendIndex > -1) {
+	 	if (friendIndex > -1) 
+	 	{
 	 		foundFriend = (Friend)friends.get(friendIndex);		//remove account
 	 		System.out.println(foundFriend);
-	 	} else {
+	 	} 
+	 	else 
+	 	{
 	 		System.out.println("Friend record does not exist.");
 	 	}
 	}
@@ -156,21 +174,28 @@ public class FriendsDB {
 	 * pre: none
 	 * post: friend records have been written to acctFile.
 	 */
-	public void update() {
+	public void update() 
+	{
 		File friendsFile = new File("MyFriends.dat");
 		
-		try {
+		try 
+		{
 			FileOutputStream out = new FileOutputStream(friendsFile);
 			ObjectOutputStream writeFriends = new ObjectOutputStream(out);
 			writeFriends.writeInt(numFriends);
-			for (Object frnd : friends){
+			for (Object frnd : friends)
+			{
 				writeFriends.writeObject(frnd);
 			}
 			writeFriends.close();
-		} catch (FileNotFoundException e) {
+		} 
+		catch (FileNotFoundException e) 
+		{
 			System.out.println("File could not be found.");
     		System.err.println("FileNotFoundException: " + e.getMessage());
-    	} catch (IOException e) {
+    	} 
+		catch (IOException e) 
+		{
 			System.out.println("Problem with input/output.");
     		System.err.println("IOException: " + e.getMessage());
     	} 
