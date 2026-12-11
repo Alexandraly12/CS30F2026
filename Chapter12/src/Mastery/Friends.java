@@ -9,7 +9,6 @@ public class Friends extends FriendsDB
 	{
 		Scanner input = new Scanner(System.in);
 		int choice;
-		String fn,ln,tele, email;
 		FriendsDB f = new FriendsDB();
 		
 		do
@@ -25,14 +24,8 @@ public class Friends extends FriendsDB
 			}
 			else if(choice == 2)
 			{
-				System.out.println("Enter Friend's First Name: ");
-				fn = input.next();
-				System.out.println("Enter Friend's Last Name: ");
-				ln = input.next();
-				System.out.println("Enter Friend's Telephone Number: ");
-				tele = input.next();
-				System.out.println("Enter Friend's Email: ");
-				email = input.next();
+				f.addFriend();
+				f.update();
 				
 			}
 			else if(choice == 3)

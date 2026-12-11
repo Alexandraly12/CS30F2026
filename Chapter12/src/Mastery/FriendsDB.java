@@ -69,7 +69,8 @@ public class FriendsDB {
 	 * pre: none
 	 * post: A friend has been added to the database.
 	 */
-	public void addFriend() {
+	public void addFriend() 
+	{
 		Friend newFriend;
 		String fName, lName, tele, eAddress;
 		Scanner input = new Scanner(System.in);
@@ -120,13 +121,14 @@ public class FriendsDB {
 	 * post: A list of friends has been displayed in order by 
 	 * either last name (when order = 0) or first (when order = 1).
 	 */
-	public void displayFriends(int order) {
+	public void displayFriends(int order) 
+	{
 		Friend retrievedFriend;
 		
 		/* sort list of friends and then display */
 		if (order == 0) 
 		{
-			Sorts.selectionSort(friends);
+			selectionSorts.sortLast(friends);
 			for (int friendData = 0; friendData < friends.size(); friendData++) 
 			{
 				retrievedFriend = (Friend)friends.get(friendData);
@@ -135,7 +137,7 @@ public class FriendsDB {
 		} 
 		else 
 		{
-			SelectionSorts.sortFirst(friends);
+			selectionSorts.sortFirst(friends);
 			for (int friendData = 0; friendData < friends.size(); friendData++) 
 			{
 				retrievedFriend = (Friend)friends.get(friendData);
